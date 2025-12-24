@@ -4,33 +4,60 @@
 #include <string>
 #include <vector>
 #include <sstream>
+#include <iomanip>
+#include <cstdlib>
+
+
+    // Buat Garis nya
+    void garispinggir(int width){
+        cout << "+";
+        for (int i=0; i<width; i++)
+            cout << "-";
+        cout << "+" << endl;
+    }
 
 // fungsi no return tambahMahasiswa
     void addMahasiswa(vector <mahasiswa> &data){
         mahasiswa m;
-        cout << "No. Absen : ";
+        
+        cout << "\n----------- TAMBAH MAHASISWA -----------\n" << endl;
+        cout << "No. Absen             :";
         cin >> m.no_absen;
         cin.ignore();
-        cout << endl;
-        cout << "Nama Mahasiswa : ";
+        cout << "Nama Mahasiswa        :";
         getline(cin, m.nama);
-        
+
         data.push_back(m);
+        cout << "\n[BERHASIL] Data mahasiswa ditambahkan!\n";
     }
     
     // fungsi no return menampilkan nama mahasiswa
     void showMahasiswa (const vector <mahasiswa> &data){
-      for (int i = 0; i < data.size(); i++)
-      {
-        cout << data [i].no_absen << " - " << data [i].nama << endl;
-      }
+
+        // kalau belum masukin data apapun
+        if (data.empty()) {
+            cout << "\n[INFO] Belum ada data mahasiswa, tambahkan terlebih dahulu.\n";
+            return;
+        }
+        // menampilkan data mahasiswa dengan tabel
+        // header tabel
+        cout << "| " << left << setw(10) << "NO. ABSEN" << "| " << left << setw(30) << "NAMA MAHASISWA" << " |" << endl; 
+        garispinggir(45);
+
+        //isi tabel
+        for (int i = 0; i < data.size(); i++)
+        {
+            cout << "| " << left << setw(10) << data[i].no_absen << "| " << left << setw(30) << data[i].nama << " |" << endl; 
+        }
+        garispinggir(45);
     };
     
     // fungsi no return update nama mahasiswa
     void updateMahasiswa (vector<mahasiswa> &data){
         int search;
-        
-        cout << "Masukkan no absen mahasiswa yang akan diubah : ";
+
+        cout << "\n----------- UPDATE MAHASISWA -----------\n" << endl;
+        cout << "Masukkan No. Absen yang akan diubah : ";
         cin >> search;
         cin.ignore();
         
@@ -43,32 +70,33 @@
                 getline(cin, data[i].nama);
                 
                 find = true;
-                cout << "Data berhasil diupdate!" << endl;
+                cout << "[SUKSES] Data berhasil diupdate!" << endl;
                 break;
             }
         }
         
         if (!find){
-            cout << "Mahasiswa tidak ditemukan";
+            cout << "[ERROR] Mahasiswa tidak ditemukan";
         }
     };
     
     // fungsi no return hapus mahasiswa
     void deleteMahasiswa(vector<mahasiswa> &data){
         int search;
-        
-        cout << "Masukkan no absen mahasiswa yang akan dihapus : ";
+
+        cout << "\n----------- HAPUS MAHASISWA ------------\n" << endl;
+        cout << "Masukkan No. Absen yang akan dihapus : ";
         cin >> search;
         cin.ignore();
         
         for (int i = 0; i < data.size(); i++) {
             if (data[i].no_absen == search){
                 data.erase(data.begin() + i );
-                cout << "Data berhasil dihapus!";
+                cout << "[SUKSES] Data berhasil dihapus!";
                 return;
             }
         }
-        cout << "Mahasiswa tidak ditemukan";
+        cout << "[ERROR] Mahasiswa tidak ditemukan";
     };
     
     // fungsi no return save data
