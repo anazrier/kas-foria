@@ -10,10 +10,14 @@ int main(){
     loadFile(dataMahasiswa);    
     loadFileTagihan(dataTagihan);
     
-    menuUtama(dataMahasiswa, dataTagihan);
+    while (true) {
+        string role = loginpage();
+        
+        menuMahasiswa(dataMahasiswa, dataTagihan, role);
+        saveFile(dataMahasiswa);
+        saveFileTagihan(dataTagihan);
+    }
     
-    saveFile(dataMahasiswa);
-    saveFileTagihan(dataTagihan);
 
     return 0;
 }

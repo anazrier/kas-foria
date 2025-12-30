@@ -9,15 +9,16 @@
 using namespace std;
     struct tagihan {
       int id_tagihan;
+      int no_absen;
       string nim;
       string nama;
-      int tagihan;
+      int jumlah_tagihan;
       string status;  
     };
     
     int getNextIdTagihan(const vector<tagihan>& dataTagihan);
     void addTagihan(vector<tagihan>& dataTagihan, const vector<mahasiswa>& dataMahasiswa);
-    void showTagihan (vector<tagihan> &dataTagihan);
+    void showTagihan (const vector<tagihan> &dataTagihan);
     void updateTagihan (vector<tagihan> &dataTagihan);
     void deleteTagihan (vector<tagihan> &dataTagihan);
     void saveFileTagihan (const vector<tagihan>& dataTagihan);

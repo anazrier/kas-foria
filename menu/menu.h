@@ -2,12 +2,13 @@
 #define MENU_H
 
 #include <vector>
+#include <string>
 #include "../mahasiswa/mahasiswa.h"
 #include "../tagihan/tagihan.h"
 
-    void menuUtama(
-        vector<mahasiswa>& dataMahasiswa,
-        vector<tagihan>& dataTagihan
-    );
+using namespace std;
 
-#endif /* MENU_H */
+string loginpage();
+void menuMahasiswa(vector<mahasiswa> &dataMhs, vector<tagihan> &dataTagihan, string role);
+
+#endif 
