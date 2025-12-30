@@ -1,6 +1,7 @@
     #include "menu.h"
     #include <iostream>
     #include <cstdlib>
+#include <vector>
 
     void clear() {
         #ifdef _WIN32
@@ -16,7 +17,7 @@
         cout << "=========================================" << endl;
     }
 
-    void menuMahasiswa(vector<mahasiswa> &data){
+    void menuUtama(vector<mahasiswa> &dataMahasiswa, vector<tagihan> &dataTagihan){
         int pilihan; 
         
         do{
@@ -28,6 +29,10 @@
             cout << "2. Lihat Data Mahasiswa" << endl;
             cout << "3. Update Nama Mahasiswa" << endl;
             cout << "4. Hapus Mahasiswa" << endl;
+            cout << "5. Tambah Tagihan" << endl;
+            cout << "6. Lihat Data Tagihan" << endl;
+            cout << "7. Update Data Tagihan" << endl;
+            cout << "8. Hapus Data Tagihan" << endl;
             cout << "0. Keluar & Simpan" << endl;
             
             cout << "\nPilih Menu (0-4) : ";
@@ -38,19 +43,35 @@
             switch (pilihan) {
                 case 1:
                     clear();
-                    addMahasiswa (data);
+                    addMahasiswa (dataMahasiswa);
                     break;
                 case 2:
                     clear();
-                    showMahasiswa (data);
+                    showMahasiswa (dataMahasiswa);
                     break;
                 case 3:
                     clear();
-                    updateMahasiswa (data);
+                    updateMahasiswa (dataMahasiswa);
                     break;
                 case 4:
                     clear();
-                    deleteMahasiswa (data);
+                    deleteMahasiswa (dataMahasiswa);
+                    break;
+                case 5:
+                    clear();
+                    addTagihan (dataTagihan, dataMahasiswa);
+                    break;
+                case 6:
+                    clear();
+                    showTagihan (dataTagihan);
+                    break;
+                case 7:
+                    clear();
+                    updateTagihan (dataTagihan);
+                    break;
+                case 8:
+                    clear();
+                    deleteTagihan (dataTagihan);
                     break;
                 case 0:
                     cout << "Menyimpan data dan keluar..." << endl;

@@ -3,7 +3,11 @@
 
 #include <vector>
 #include "../mahasiswa/mahasiswa.h"
+#include "../tagihan/tagihan.h"
 
-void menuMahasiswa (vector<mahasiswa> &data);
+    void menuUtama(
+        vector<mahasiswa>& dataMahasiswa,
+        vector<tagihan>& dataTagihan
+    );
 
 #endif /* MENU_H */
