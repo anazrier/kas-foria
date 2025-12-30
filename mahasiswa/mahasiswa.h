@@ -10,6 +10,7 @@ using namespace std;
 
     struct mahasiswa {
         int no_absen;
+        string nim;
         string nama;  
     };
     

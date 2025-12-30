@@ -24,6 +24,9 @@
         cout << "No. Absen             :";
         cin >> m.no_absen;
         cin.ignore();
+        cout << "NIM                   :";
+        cin >> m.nim;
+        cin.ignore();
         cout << "Nama Mahasiswa        :";
         getline(cin, m.nama);
 
@@ -41,13 +44,13 @@
         }
         // menampilkan data mahasiswa dengan tabel
         // header tabel
-        cout << "| " << left << setw(10) << "NO. ABSEN" << "| " << left << setw(30) << "NAMA MAHASISWA" << " |" << endl; 
+        cout << "| " << left << setw(10) << "NO. ABSEN" << "| " << left << setw(30) << "NAMA MAHASISWA" << " |" << setw(30) << "NIM" << " |" << endl; 
         garispinggir(45);
 
         //isi tabel
         for (int i = 0; i < data.size(); i++)
         {
-            cout << "| " << left << setw(10) << data[i].no_absen << "| " << left << setw(30) << data[i].nama << " |" << endl; 
+            cout << "| " << left << setw(10) << data[i].no_absen << "| " << left << setw(30) << data[i].nama << " |" << setw(30) << data[i].nim << " |" << endl; 
         }
         garispinggir(45);
     };
@@ -104,7 +107,7 @@
         ofstream file("data/mahasiswa.txt");
         for (auto m : data)
         {
-            file << m.no_absen << "|" << m.nama << endl;
+            file << m.no_absen << "|" << m.nim << "|" << m.nama << endl;
         }
         file.close();
     };
@@ -115,13 +118,20 @@
         mahasiswa m;
         string temp;
 
+        if (!file.is_open()) return;
+
         while (getline(file, temp)){
             stringstream ss(temp);
+
             getline(ss, temp, '|');
             m.no_absen = stoi(temp);
+
+            getline(ss, m.nim, '|');
             getline(ss, m.nama);
+
             data.push_back(m);
         }
         file.close();
     }
+
 
