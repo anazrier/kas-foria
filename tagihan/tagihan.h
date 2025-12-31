@@ -18,9 +18,8 @@ using namespace std;
     int getNextIdTagihan(const vector<tagihan>& dataTagihan);
     void addTagihan(vector<tagihan>& dataTagihan, const vector<mahasiswa>& dataMahasiswa);
     void showTagihan (vector<tagihan> &dataTagihan);
-    void updateTagihan (vector<tagihan> &dataTagihan);
-    void deleteTagihan (vector<tagihan> &dataTagihan);
-    void saveFileTagihan (const vector<tagihan>& dataTagihan);
+    void updateTagihan(vector<tagihan> &dataTagihan, vector<int> &kasMasuk);
+    void saveFileTagihan(const vector<tagihan> &dataTagihan);
     void loadFileTagihan (vector<tagihan>& dataTagihan);
     
 

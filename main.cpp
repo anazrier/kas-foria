@@ -3,15 +3,19 @@
 #include "tagihan/tagihan.h"
 #include "menu/menu.h"
 
-int main(){
+using namespace std;
+
+int main() {
     vector<mahasiswa> dataMahasiswa;
     vector<tagihan> dataTagihan;
-    
-    loadFile(dataMahasiswa);    
+    vector<int> kasMasuk;      
+    vector<int> kasKeluar;     
+
+    loadFile(dataMahasiswa);
     loadFileTagihan(dataTagihan);
-    
-    menuUtama(dataMahasiswa, dataTagihan);
-    
+
+    menuUtama(dataMahasiswa, dataTagihan, kasMasuk, kasKeluar);
+
     saveFile(dataMahasiswa);
     saveFileTagihan(dataTagihan);
 

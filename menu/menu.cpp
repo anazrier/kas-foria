@@ -1,6 +1,7 @@
     #include "menu.h"
-    #include <iostream>
-    #include <cstdlib>
+#include "../kas/kas.h"
+#include <iostream>
+#include <cstdlib>
 #include <vector>
 
     void clear() {
@@ -17,7 +18,8 @@
         cout << "=========================================" << endl;
     }
 
-    void menuUtama(vector<mahasiswa> &dataMahasiswa, vector<tagihan> &dataTagihan){
+    void menuUtama(vector<mahasiswa> &dataMahasiswa, vector<tagihan> &dataTagihan, vector<int> &kasMasuk, vector<int> &kasKeluar)
+    {
         int pilihan; 
         
         do{
@@ -32,7 +34,8 @@
             cout << "5. Tambah Tagihan" << endl;
             cout << "6. Lihat Data Tagihan" << endl;
             cout << "7. Update Data Tagihan" << endl;
-            cout << "8. Hapus Data Tagihan" << endl;
+            cout << "8. Tambah Pengeluaran Kas" << endl;
+            cout << "9. Lihat Ringkasan Kas" << endl;
             cout << "0. Keluar & Simpan" << endl;
             
             cout << "\nPilih Menu (0-4) : ";
@@ -67,11 +70,13 @@
                     break;
                 case 7:
                     clear();
-                    updateTagihan (dataTagihan);
+                    updateTagihan(dataTagihan, kasMasuk);
                     break;
                 case 8:
-                    clear();
-                    deleteTagihan (dataTagihan);
+                    tambahPengeluaran(kasKeluar);
+                    break;
+                case 9:
+                    tampilkanRingkasan(kasMasuk, kasKeluar);
                     break;
                 case 0:
                     cout << "Menyimpan data dan keluar..." << endl;
@@ -86,6 +91,4 @@
                 cin.get();
             }
         } while (pilihan != 0);
-        
-        
     }

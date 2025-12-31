@@ -50,7 +50,9 @@
         cout << "Tagihan               :";
         cin >> t.tagihan;
         cin.ignore();
-        
+
+        t.status = "BELUM LUNAS";
+
         dataTagihan.push_back(t);
         cout << "\n[BERHASIL] Data tagihan ditambahkan!\n";
     }
@@ -67,55 +69,71 @@
             cout << "| " << left << setw(10) << dataTagihan[i].id_tagihan << "| " << left << setw(30) << dataTagihan[i].nama << " |" << setw(30) << dataTagihan[i].tagihan << " |" << endl; 
         }
     }
-    
-    void updateTagihan(vector<tagihan>&dataTagihan){
-        if (dataTagihan.empty()) {
-            cout << "\n[INFO] Belum ada data tagihan, tambahkan terlebih dahulu.\n";
+
+    void updateTagihan(vector<tagihan> &dataTagihan, vector<int> &kasMasuk)
+    {
+        if (dataTagihan.empty())
+        {
+            cout << "\n[INFO] Belum ada data tagihan.\n";
             return;
         }
-        
+
         int idSearch;
-        cout << "Masukkan ID Tagihan yang akan diubah        :";
+        cout << "Masukkan ID Tagihan : ";
         cin >> idSearch;
         cin.ignore();
-        
-        for (auto& t : dataTagihan){
-            if (t.id_tagihan == idSearch){
-                cout << "\nData Tagihan Ditemukan\n";
-                cout << "NIM        : " << t.nim << endl;
-                cout << "Nama       : " << t.nama << endl;
-                cout << "Tagihan    : " << t.tagihan << endl;
-                cout << "Status     : " << t.status << endl;
-                
-                cout << "\nMasukkan Tagihan Baru :";
-                cin >> t.tagihan;
+
+        for (auto it = dataTagihan.begin(); it != dataTagihan.end(); ++it)
+        {
+            if (it->id_tagihan == idSearch)
+            {
+                cout << "\n=== DATA TAGIHAN ===\n";
+                cout << "NIM           : " << it->nim << endl;
+                cout << "Nama          : " << it->nama << endl;
+                cout << "Sisa Tagihan  : " << it->tagihan << endl;
+
+                int bayar;
+                cout << "\nMasukkan Nominal Pembayaran : ";
+                cin >> bayar;
                 cin.ignore();
-                
-                cout << "\n[SUKSES] Data tagihan berhasil diupdate!\n";
+
+                if (bayar <= 0)
+                {
+                    cout << "[ERROR] Nominal tidak valid!\n";
+                    return;
+                }
+
+                if (bayar > it->tagihan)
+                {
+                    cout << "[ERROR] Pembayaran melebihi sisa tagihan!\n";
+                    return;
+                }
+
+                // 💸 PROSES PEMBAYARAN
+                it->tagihan -= bayar;
+
+                // ✅ CATAT KAS MASUK
+                kasMasuk.push_back(bayar);
+
+                // ✅ JIKA LUNAS → HAPUS
+                if (it->tagihan == 0)
+                {
+                    cout << "\n[SUKSES] Tagihan LUNAS & data dihapus.\n";
+                    dataTagihan.erase(it);
+                }
+                else
+                {
+                    cout << "\n[SUKSES] Pembayaran berhasil.\n";
+                    cout << "Sisa Tagihan : " << it->tagihan << endl;
+                }
+
                 return;
             }
         }
-        
+
         cout << "\n[ERROR] ID Tagihan tidak ditemukan!\n";
     }
-    
-    void deleteTagihan(vector<tagihan> &dataTagihan){
-        int idSearch;
-        cout << "Masukkan ID Tagihan yang akan dihapus :";
-        cin >> idSearch;
-        cin.ignore();
-        
-        for (auto it = dataTagihan.begin(); it != dataTagihan.end(); ++it){
-            if (it->id_tagihan == idSearch){
-                dataTagihan.erase(it);
-                cout << "\n[SUKSES] Data tagihan berhasil dihapus!\n";
-                return;
-            }
-        }
-        
-        cout << "\n[ERROR] ID Tagihan tidak ditemukan!\n";
-    }
-    
+
     void saveFileTagihan(const vector<tagihan>& dataTagihan){
         ofstream outFile("data/tagihan.txt");
         if (!outFile){
